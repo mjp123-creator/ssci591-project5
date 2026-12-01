@@ -76,9 +76,16 @@ try {
   await mapEl.whenLayerView(stations);
 
   // One live query feeds search and "near me" (about 90 points, a few KB).
-  const { features: all } = await stations.queryFeatures({
+  const { features: raw } = await stations.queryFeatures({
     where: '1=1', outFields: ['OBJECTID', 'STATION', 'LINE'],
     returnGeometry: true, outSpatialReference: { wkid: 4326 }
+  });
+  // Fix found in real-phone testing: the source stores Pico and 7th St/Metro Center
+  // (Blue/EXPO) twice, so lists showed them twice. Keep one record per station + line.
+  const seen = new Set();
+  const all = raw.filter(f => {
+    const key = `${f.attributes.STATION}|${f.attributes.LINE}`;
+    return seen.has(key) ? false : seen.add(key);
   });
   all.forEach(f => { f.popupTemplate = stations.popupTemplate; });
   all.sort((a, b) => a.attributes.STATION.localeCompare(b.attributes.STATION));
