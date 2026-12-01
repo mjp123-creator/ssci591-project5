@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Find LA Metro rail stations by line or name. SSCI 591 Project 5, hosted on Vercel.">
+  <title>LA Rail Station Finder | Jiapei Mei</title>
+  <script type="module" src="https://js.arcgis.com/5.1/"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23175b87%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>LA Rail Station Finder</h1>
+      <p class="tagline">Find a Metro rail station by line or by name, or see the stations nearest you.</p>
+    </div>
+    <button id="panelToggle" class="panel-toggle" aria-expanded="true" aria-controls="panel">Hide tools</button>
+  </header>
+
+  <main class="layout">
+    <aside id="panel" class="panel">
+      <section>
+        <label for="lineFilter" class="label">Show line</label>
+        <select id="lineFilter">
+          <option value="">All lines</option>
+          <option value="Blue">Blue</option>
+          <option value="EXPO">EXPO</option>
+          <option value="Gold">Gold</option>
+          <option value="Green">Green</option>
+          <option value="Red">Red</option>
+          <option value="Purple">Purple</option>
+        </select>
+        <p class="hint">Shared stations (for example Red/Purple) appear under both lines.</p>
+      </section>
+
+      <section>
+        <label for="search" class="label">Find a station</label>
+        <input id="search" type="search" placeholder="e.g. Union, Pico, Hollywood" autocomplete="off" enterkeyhint="search">
+        <ul id="results" class="results" aria-live="polite"></ul>
+      </section>
+
+      <section>
+        <button id="nearMe" class="btn">Stations near me</button>
+        <p class="hint">Uses your location once, in your browser only. Nothing is stored.</p>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">Loading the map and the live station service…</p>
+
+      <details class="about">
+        <summary>About this map</summary>
+        <p>Station points load live from the public <a href="https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/RAIL_BRT/FeatureServer/0" target="_blank" rel="noopener">LA GeoHub RAIL_BRT service</a> each time the page opens. The page itself is hosted on Vercel. Line names are the source's historical labels (last edited 2017), so check Metro before travelling.</p>
+        <p>Jiapei Mei · SSCI 591 Project 5 · <a href="https://github.com/mjp123-creator/ssci591-project5" target="_blank" rel="noopener">Code and credits</a></p>
+      </details>
+    </aside>
+
+    <arcgis-map id="map" basemap="gray-vector" center="-118.25,34.03" zoom="10">
+      <arcgis-zoom slot="top-left"></arcgis-zoom>
+      <arcgis-home slot="top-left"></arcgis-home>
+      <arcgis-legend slot="bottom-right"></arcgis-legend>
+    </arcgis-map>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
