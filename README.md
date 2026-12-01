@@ -8,7 +8,7 @@
 
 ## The cloud's job
 
-**Host the page** on **Vercel** (a PaaS). Vercel is connected to this GitHub repository: every push to `main` builds and publishes the site to Vercel's global CDN over HTTPS. The station data is not stored in this repository; it is requested live from the public LA GeoHub ArcGIS feature service each time the page loads.
+**Host the page** on **Vercel** (a PaaS). The files in this repository are deployed with the Vercel CLI (`vercel --prod`) to Vercel's global CDN over HTTPS. The station data is not stored in this repository; it is requested live from the public LA GeoHub ArcGIS feature service each time the page loads.
 
 | Layer | Where it lives |
 | --- | --- |
